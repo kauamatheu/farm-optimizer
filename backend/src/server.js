@@ -1,0 +1,11 @@
+require('dotenv').config();
+const express=require('express');
+const cors=require('cors');
+const {waitForDb}=require('./db');
+const apiRoutes=require('./routes/api');
+const app=express();
+app.use(cors()); app.use(express.json()); app.use('/api',apiRoutes);
+app.get('/',(req,res)=>res.json({status:'ok',service:'farm-optimizer-backend',version:'2.2.1'}));
+app.get('/health',(req,res)=>res.json({status:'ok'}));
+const port=Number(process.env.BACKEND_PORT||3000);
+waitForDb().then(()=>app.listen(port,()=>console.log(`[server] Farm Optimizer v2 na porta ${port}`))).catch(err=>{console.error(err);process.exit(1)});

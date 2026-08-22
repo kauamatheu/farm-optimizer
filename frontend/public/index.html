@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Farm Optimizer</title><link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.png">
+</head>
+<body>
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">⚡</div>
+    <h1>Farm Optimizer</h1>
+    <p>Entre com seu nick do servidor.</p>
+    <label>Nick<input id="login-nick" autocomplete="username" placeholder="seu nick"></label>
+    <label>Senha<input id="login-password" type="password" autocomplete="current-password" placeholder="mesmo nick"></label>
+    <button id="login-button" class="primary">Entrar</button>
+    <small>Players: senha = próprio nick. Administrador: use a senha definida no .env.</small>
+    <div id="login-error" class="login-error"></div>
+  </div>
+</div>
+<header class="topbar">
+  <div><h1>⚡ Farm Optimizer</h1><span>Planejamento diário de farm</span></div>
+  <div class="user-area"><span id="current-user"></span><button id="logout" class="secondary">Sair</button></div>
+  <nav><button class="tab active" data-tab="painel">Painel</button><button class="tab" data-tab="dados">Dados</button></nav>
+</header>
+<main>
+<section id="painel" class="page active">
+  <div class="grid top-grid">
+    <article class="card">
+      <h2>Seu personagem</h2>
+      <div class="fields">
+        <label>Rank (%)<input id="rank" type="number" min="0" step="0.01"></label>
+        <label>VIP (%)<input id="vip" type="number" min="0" step="0.01"></label>
+        <label>Clã (%)<input id="clan" type="number" min="0" step="0.01"></label>
+        <label>Prestígio<input id="prestigio" type="number" min="0" step="1"></label>
+        <label>Horas de farm / dia<input id="horas" type="number" min="0" max="24" step="0.5"></label>
+        <label>Bardock / dia<input id="bardock" type="number" min="0" max="3" step="1"></label>
+      </div>
+      <p id="factor" class="formula"></p>
+      <button id="save-config" class="primary">Salvar configuração</button>
+    </article>
+    <article class="card">
+      <h2>Boosters</h2><p class="muted">Escolha 1 booster para cada recurso. 200%, 300% e 400% não são acumulativos.</p>
+      <div id="boosters" class="stack"></div>
+    </article>
+  </div>
+
+  <article class="card">
+    <div class="title-row"><div><h2>Planejamento</h2><p class="muted">Marque somente as sagas que você pretende fazer. O cálculo diário considera cooldowns.</p></div></div>
+    <div class="stats" id="daily-total"></div>
+  </article>
+
+  <article class="card">
+    <div class="title-row"><div><h2>Sagas selecionadas</h2><p class="muted">Escolha as sagas que você pretende farmar hoje.</p></div><div class="admin-actions saga-selection-actions"><button id="select-all-sagas" class="secondary">Selecionar todas</button><button id="clear-all-sagas" class="secondary">Desmarcar todas</button></div></div>
+    <div id="sagas" class="saga-grid"></div>
+  </article>
+</section>
+
+<section id="dados" class="page">
+  <article class="card">
+    <h2>Adicionar saga</h2>
+    <div class="inline-form">
+      <input id="new-name" placeholder="Nome da saga">
+      <input id="new-cooldown" type="number" min="1" value="30" placeholder="Cooldown em minutos">
+      <select id="new-category"><option value="standard">Normal</option><option value="daily">Diária (24h)</option><option value="bardock">Bardock (8h)</option></select>
+      <button id="add-saga" class="primary">Adicionar</button>
+    </div>
+  </article>
+  <article class="card"><h2>Boosters cadastrados</h2><div id="booster-admin"></div></article>
+  <article class="card"><h2>Sagas e NPCs</h2><p class="muted">O administrador tem CRUD completo das sagas e dos NPCs. Alterações entram no cálculo imediatamente.</p><div id="data-sagas"></div></article>
+</section>
+</main>
+<footer>Farm Optimizer v2 • Node.js + Express + MySQL + Docker</footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
