@@ -11,12 +11,12 @@ Players autorizados:
 - `xcviniee`
 - `kauamatheussc`
 
-Players entram usando o próprio nick como senha.
+Defina uma senha individual para cada conta antes de usar o sistema.
 
 ### Administrador
 
 - Nick: `admin`
-- Senha: `admin123456segurodemais`
+- Senha: configure uma senha própria para a conta de administrador.
 
 O administrador é responsável pelo cadastro e manutenção das sagas e NPCs.
 
@@ -80,7 +80,7 @@ MySQL:
 
 - servidor: `db`
 - usuário: `root`
-- senha: `admin`
+- senha: use a senha configurada para o banco no ambiente local.
 - banco: `farm_optimizer`
 
 ## Importante ao atualizar uma instalação existente
